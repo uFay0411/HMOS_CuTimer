@@ -27,7 +27,9 @@ export class StorageHelper {
     try {
       const prefs = this.ensurePrefs()
       prefs.putSync(key, value)
-      prefs.flushSync()
+      prefs.flush().catch((error: Error) => {
+        console.error('保存智能魔方设置失败：' + error.message)
+      })
     } catch (error) { console.error('保存智能魔方设置失败：' + (error as Error).message) }
   }
 
